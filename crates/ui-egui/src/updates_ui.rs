@@ -56,7 +56,7 @@ pub(crate) fn check_status(v: &Value) -> Result<crate::control_holds::Apply, Str
             let release = craft::update::Release {
                 tag: text(available, "tag").unwrap_or_else(|| format!("v{version}")),
                 version: craft::update::parse_version(&version),
-                name: text(available, "name").unwrap_or_else(|| format!("FilmCraft {version}")),
+                name: text(available, "name").unwrap_or_else(|| format!("Frameroom {version}")),
                 html_url: text(available, "url").unwrap_or_default(),
                 ..Default::default()
             };
@@ -217,7 +217,7 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         use craft::ui::sections::{DialogRole, FooterButton};
 
         let mut still_open = true;
-        let shown = Prompt::new(tl!("FilmCraft Updates"), tl!("Update check is not supported in the web browser."))
+        let shown = Prompt::new(tl!("Frameroom Updates"), tl!("Update check is not supported in the web browser."))
             .automation_key("updates.unsupported")
             .opened(Bind::bound(&mut still_open))
             .answers([FooterButton::new(tl!("OK"), DialogRole::Accept)])

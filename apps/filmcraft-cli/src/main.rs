@@ -1,10 +1,10 @@
-//! FilmCraft headless CLI: every engine command is one shell call away, for scripts and AI agents.
+//! Frameroom headless CLI: every engine command is one shell call away, for scripts and AI agents.
 //!
-//! Run `filmcraft-cli help` for the full reference (also in docs/agents.md).
+//! Run `frameroom-cli help` for the full reference (also in docs/agents.md).
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
-/// `println!` that doesn't panic when stdout is closed (`filmcraft-cli commands | head`) with
+/// `println!` that doesn't panic when stdout is closed (`frameroom-cli commands | head`) with
 /// "failed printing to stdout: Broken pipe (os error 32)". Once stdout has failed, later output is
 /// dropped and the work goes on: see `stdout_failed`.
 macro_rules! outln {
@@ -57,15 +57,15 @@ fn stdout_failed(e: std::io::Error) {
     if STDOUT_GONE.swap(true, Ordering::Relaxed) || e.kind() == std::io::ErrorKind::BrokenPipe {
         return;
     }
-    diag(format_args!("filmcraft-cli: can't write to stdout: {e}"));
+    diag(format_args!("frameroom-cli: can't write to stdout: {e}"));
     STDOUT_ERROR.store(true, Ordering::Relaxed);
 }
 
 const HELP: &str = "\
-filmcraft-cli: drive FilmCraft from the shell (headless engine, or the open app)
+frameroom-cli: drive Frameroom from the shell (headless engine, or the open app)
 
 USAGE
-  filmcraft-cli [OPTIONS] <SUBCOMMAND> [ARGS]
+  frameroom-cli [OPTIONS] <SUBCOMMAND> [ARGS]
 
 SUBCOMMANDS
   exec <id> [key=value ...]     run one command; prints its result as JSON
@@ -76,7 +76,7 @@ SUBCOMMANDS
   commands [filter] [--json]    list commands (id, label, shortcut, params)
   describe <id>                 one command as JSON (menu, shortcut, params, enabled now)
   inspect [project|sequence]    project tree or active sequence as JSON (default: both)
-  import <file>...              import media or FilmCraft projects into the current project
+  import <file>...              import media or Frameroom projects into the current project
   export <out> [--preset name] [--format f] [--range r] [--start s --end s] [--settings json]
          [--gpu-rendering auto|off]
          [--scale f] [--quality 0-100] [--no-audio] [--queue] [--allow-offline]
@@ -97,15 +97,15 @@ SUBCOMMANDS
   probe <media> [--image-sequence]
                                 media info as JSON, with MXF / Ogg / BWF details; with
                                 --image-sequence <media> is the first numbered still of a sequence
-                                Top-level duration is integer FilmCraft ticks (254016000000 per second).
+                                Top-level duration is integer Frameroom ticks (254016000000 per second).
                                 Convert to seconds: duration / 254016000000.0.
   bench-decode <media> [--frames N]
   mcp [--headless] [--when-closed launch|headless|error]
-                                MCP server on stdio. While agents may use FilmCraft (Settings ›
+                                MCP server on stdio. While agents may use Frameroom (Settings ›
                                 AI Integrations), each tool call goes to the open window (found by
                                 itself: no port or token to configure); otherwise, and
                                 with --headless, --project or --demo, to a session without a window.
-                                While FilmCraft is closed, Settings › AI Integrations › When FilmCraft
+                                While Frameroom is closed, Settings › AI Integrations › When Frameroom
                                 Is Closed decides (--when-closed overrides it): open it, work without
                                 a window, or report an error. `mcp --bridge` is deprecated
   help                          this text
@@ -121,7 +121,7 @@ OPTIONS
                                 needs FILMCRAFT_CONTROL_TOKEN, 64 hex characters, the same value
                                 as the app's (see
                                 https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md)
-  --data-dir <dir>              FilmCraft data directory for user export presets (headless;
+  --data-dir <dir>              Frameroom data directory for user export presets (headless;
                                 default: the app's data directory)
   --keep-going                  `run`: report failing lines and continue; without it a run stops
                                 at the first failure and skips --save / --save-as
@@ -151,7 +151,7 @@ fn diag(msg: std::fmt::Arguments) {
 }
 
 fn usage(msg: impl std::fmt::Display) -> ! {
-    diag(format_args!("filmcraft-cli: {msg}\nRun `filmcraft-cli help` for usage."));
+    diag(format_args!("frameroom-cli: {msg}\nRun `frameroom-cli help` for usage."));
     std::process::exit(2)
 }
 
@@ -175,7 +175,7 @@ async fn write_file(path: impl Into<std::path::PathBuf>, data: Vec<u8>) -> std::
 }
 
 fn fail(msg: impl std::fmt::Display) -> ! {
-    diag(format_args!("filmcraft-cli: {msg}"));
+    diag(format_args!("frameroom-cli: {msg}"));
     std::process::exit(1)
 }
 
@@ -340,12 +340,12 @@ fn desktop_launch_profile_argument(arg: &str) -> bool {
 async fn cli() {
     let raw: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
     if let Some(found) = raw.iter().find(|arg| desktop_launch_profile_argument(arg)) {
-        eprintln!("filmcraft-cli: {found} belongs to the FilmCraft desktop app's Launcher profile; the CLI has no launch profile");
+        eprintln!("frameroom-cli: {found} belongs to the Frameroom desktop app's Launcher profile; the CLI has no launch profile");
         std::process::exit(2);
     }
     // `std::env::args` panics on an argument that is not Unicode (a Linux file name in Latin-1)
     let a = Args::parse(raw);
-    // `--help` anywhere (`filmcraft-cli --help`, `filmcraft-cli export --help`) prints the reference:
+    // `--help` anywhere (`frameroom-cli --help`, `frameroom-cli export --help`) prints the reference:
     // the parser takes it as a flag option, so it never reaches the subcommand match.
     if a.flag("--help") {
         out!("{HELP}");
@@ -353,7 +353,7 @@ async fn cli() {
     }
     // `--version` anywhere and `-V` as the subcommand, also after global options (`--demo --version`, #710).
     if a.wants_version() {
-        outln!("filmcraft-cli {}", env!("CARGO_PKG_VERSION"));
+        outln!("frameroom-cli {}", env!("CARGO_PKG_VERSION"));
         return;
     }
     register_hardware_decoders();
@@ -361,7 +361,7 @@ async fn cli() {
     let Some(cmd) = a.pos(0) else { usage("missing subcommand") };
     match cmd {
         "help" | "-h" => out!("{HELP}"),
-        "version" => outln!("filmcraft-cli {}", env!("CARGO_PKG_VERSION")),
+        "version" => outln!("frameroom-cli {}", env!("CARGO_PKG_VERSION")),
         "probe" => cli_probe(&a).await,
         "bench-decode" => cli_bench_decode(&a).await,
         "commands" | "describe" => cli_commands(&a, cmd).await,
@@ -408,7 +408,7 @@ async fn cli_commands(a: &Args, cmd: &str) {
         let id = a.pos(1).unwrap_or_else(|| usage("describe <id>"));
         match list.iter().find(|c| c["id"] == id) {
             Some(c) => print(a, c),
-            None => fail(format!("unknown command `{id}` (try `filmcraft-cli commands {id}`)")),
+            None => fail(format!("unknown command `{id}` (try `frameroom-cli commands {id}`)")),
         }
         return;
     }
@@ -478,7 +478,7 @@ async fn cli_run(a: &Args) {
                 if !a.flag("--keep-going") {
                     if let Some(target) = save_target(a) {
                         diag(format_args!(
-                            "filmcraft-cli: line {line} failed, so the run stopped before saving to {target}. Run with --keep-going to save the lines that pass."
+                            "frameroom-cli: line {line} failed, so the run stopped before saving to {target}. Run with --keep-going to save the lines that pass."
                         ));
                     }
                     std::process::exit(1);
@@ -578,15 +578,15 @@ async fn cli_export(a: &Args) {
             print(a, &v);
             let written = written_paths(&v, out).join(", ");
             for warning in v.get("warnings").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str) {
-                diag(format_args!("filmcraft-cli: warning: {warning} (CLI: --range entire)"));
+                diag(format_args!("frameroom-cli: warning: {warning} (CLI: --range entire)"));
             }
             for warning in export_warnings(&v) {
-                diag(format_args!("filmcraft-cli: warning: {warning}"));
+                diag(format_args!("frameroom-cli: warning: {warning}"));
             }
             // what the caption sidecar could not hold as it is (STL, SCC and MCC character sets and rows)
             let sidecar = &v["captionSidecar"];
             for warning in sidecar["warnings"].as_array().into_iter().flatten().filter_map(Value::as_str) {
-                diag(format_args!("filmcraft-cli: warning: {}: {warning}", sidecar["path"].as_str().unwrap_or_default()));
+                diag(format_args!("frameroom-cli: warning: {}: {warning}", sidecar["path"].as_str().unwrap_or_default()));
             }
             check_offline(a, &offline_media(&v), &format!("export: {written}"));
             diag(format_args!("exported {written} in {:.1}s", t0.elapsed().as_secs_f64()));
@@ -633,14 +633,14 @@ async fn cli_mcp(a: &Args) {
             usage("mcp: --bridge drives one app started with --control; it takes neither --headless nor --when-closed");
         }
         diag(format_args!(
-            "filmcraft-cli: `mcp --bridge` is deprecated and goes away in the next release: turn on agents in FilmCraft's Settings › AI Integrations and run plain `filmcraft-cli mcp`, which finds the open window by itself"
+            "frameroom-cli: `mcp --bridge` is deprecated and goes away in the next release: turn on agents in Frameroom's Settings › AI Integrations and run plain `frameroom-cli mcp`, which finds the open window by itself"
         ));
         filmcraft_automation::FilmcraftMcp::bridge(addr).unwrap_or_else(|e| usage(e))
     } else if !headless {
         filmcraft_automation::FilmcraftMcp::live(live_config(a, when_closed))
     } else {
         if when_closed.is_some() {
-            usage("mcp: --when-closed decides what happens while FilmCraft is closed; this session works without a window (--headless, --project or --demo)");
+            usage("mcp: --when-closed decides what happens while Frameroom is closed; this session works without a window (--headless, --project or --demo)");
         }
         match Backend::open(a) {
             Backend::Local(s) => filmcraft_automation::FilmcraftMcp::headless(*s),
@@ -660,7 +660,7 @@ fn live_config(a: &Args, when_closed: Option<filmcraft_automation::live::WhenApp
         .opt("--data-dir")
         .map(std::path::PathBuf::from)
         .or_else(filmcraft_engine::autosave::default_data_dir)
-        .unwrap_or_else(|| fail("mcp: can't find FilmCraft's data folder (no home folder); pass --data-dir"));
+        .unwrap_or_else(|| fail("mcp: can't find Frameroom's data folder (no home folder); pass --data-dir"));
     let presets = data_dir.clone();
     let mut config = live::LiveConfig::new(
         data_dir,
@@ -724,7 +724,7 @@ fn export_warnings(result: &Value) -> Vec<&str> {
 /// One stderr line per offline item that rendered as placeholder frames (#1054).
 fn offline_warning(offline: &[Value]) -> String {
     let s = |o: &Value, k: &str| o.get(k).and_then(Value::as_str).unwrap_or("").to_string();
-    let mut msg = format!("filmcraft-cli: warning: {} offline media item(s) rendered as placeholder frames:", offline.len());
+    let mut msg = format!("frameroom-cli: warning: {} offline media item(s) rendered as placeholder frames:", offline.len());
     for o in offline {
         let id = o.get("item").and_then(Value::as_u64).map(|i| i.to_string()).unwrap_or_default();
         msg.push_str(&format!("\n  item {id} {} ({}): {}", s(o, "name"), s(o, "status"), s(o, "path")));
@@ -899,7 +899,7 @@ mod format_tests {
         assert_eq!(super::absolute(""), "");
         #[cfg(unix)]
         {
-            let dir = std::env::temp_dir().join(format!("filmcraft-cli-abs-{}", std::process::id()));
+            let dir = std::env::temp_dir().join(format!("frameroom-cli-abs-{}", std::process::id()));
             std::fs::create_dir_all(&dir).unwrap();
             std::fs::write(dir.join("real.mov"), b"x").unwrap();
             let link = dir.join("link.mov");

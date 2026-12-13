@@ -1,0 +1,22 @@
+# Changes in this fork (Jarvis Frameroom)
+
+This repository is a fork of [FilmCraft](https://github.com/storytold/filmcraft) by the ArtCraft
+team, used under MIT OR Apache-2.0. As Apache-2.0 section 4(b) asks, this file records how files
+were changed. Every change is in git history (`git log upstream/main..`).
+
+## Rename to Frameroom
+
+- The display name "FilmCraft" became "Frameroom" in the Rust sources (`apps/`, `crates/`):
+  window and dialog text, messages, the Windows product information, comments and tests.
+- Programs: `frameroom.exe` (the editor, from `apps/filmcraft`) and `frameroom-cli.exe` (the
+  headless engine and MCP server, from `apps/filmcraft-cli`).
+- Its own data, log and crash-report ids (`frameroom`), so it never shares settings with an
+  installed FilmCraft.
+
+Kept on purpose, so existing projects and tools keep working: crate names (`filmcraft-*`), the
+project format id (`filmcraft.project`, `.fcproj` files), interchange metadata keys and the
+`FILMCRAFT_*` environment variables.
+
+Still says FilmCraft: one message that comes from the shared `craft-libs` library ("saved by a newer
+version of FilmCraft"), shown only when opening a project saved by a newer version. It changes when
+that library is forked too.

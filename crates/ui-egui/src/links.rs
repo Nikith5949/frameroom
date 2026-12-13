@@ -1,6 +1,6 @@
 //! Community and project links (Help menu, About dialog, header Discord button, Home screen).
 //!
-//! FilmCraft is part of the ArtCraft family: the community lives on the ArtCraft Discord, every
+//! Frameroom is part of the ArtCraft family: the community lives on the ArtCraft Discord, every
 //! app has a page on the ArtCraft website and a public GitHub repository.
 
 use std::sync::Arc;
@@ -21,11 +21,11 @@ pub const APP: &str = "filmcraft";
 pub const DISCORD: &str = "https://discord.gg/artcraft";
 /// The ArtCraft website.
 pub const WEBSITE: &str = "https://getartcraft.com";
-/// FilmCraft's page on the ArtCraft website.
+/// Frameroom's page on the ArtCraft website.
 pub const APP_PAGE: &str = "https://getartcraft.com/apps/filmcraft";
-/// FilmCraft's source repository.
+/// Frameroom's source repository.
 pub const GITHUB: &str = "https://github.com/storytold/filmcraft";
-/// New issue on FilmCraft's repository.
+/// New issue on Frameroom's repository.
 pub const ISSUES: &str = "https://github.com/storytold/filmcraft/issues";
 /// The Lined Script guide, which the Lined Script's help opens.
 pub const LINED_SCRIPT_HELP: &str = "https://github.com/storytold/filmcraft/blob/main/docs/lined-script.md";
@@ -34,8 +34,8 @@ pub const LINED_SCRIPT_HELP: &str = "https://github.com/storytold/filmcraft/blob
 pub const ALL: [(&str, &str, &str); 5] = [
     ("help.discord", "Join the ArtCraft Discord…", DISCORD),
     ("help.website", "ArtCraft Website", WEBSITE),
-    ("help.appPage", "FilmCraft on getartcraft.com", APP_PAGE),
-    ("help.github", "FilmCraft on GitHub", GITHUB),
+    ("help.appPage", "Frameroom on getartcraft.com", APP_PAGE),
+    ("help.github", "Frameroom on GitHub", GITHUB),
     ("help.reportIssue", "Report an Issue…", ISSUES),
 ];
 
@@ -52,7 +52,7 @@ pub fn url_for(command: &str) -> Option<&'static str> {
 }
 
 /// What a Help menu item does, shown when the pointer rests on it: just the address a link opens
-/// in the web browser, or what an item that stays inside FilmCraft does.
+/// in the web browser, or what an item that stays inside Frameroom does.
 pub fn menu_hint(command: &str) -> Option<String> {
     let url = if command == "help.filmcraftHelp" { Some(crate::panels::keyboard::HELP_URL) } else { url_for(command) };
     if let Some(url) = url {
@@ -63,8 +63,8 @@ pub fn menu_hint(command: &str) -> Option<String> {
             "help.revealLogFiles" => tl!("Saves this session's log and shows it in your file manager."),
             "help.systemCompatibilityReport" => tl!("Shows a report on this computer."),
             "help.systemInfo" => tl!("Shows this computer's details to copy into a bug report."),
-            "app.about" => tl!("Shows the version, community links and credits in a FilmCraft window."),
-            "app.checkForUpdates" => tl!("Looks for a newer FilmCraft release and offers to update."),
+            "app.about" => tl!("Shows the version, community links and credits in a Frameroom window."),
+            "app.checkForUpdates" => tl!("Looks for a newer Frameroom release and offers to update."),
             _ => return None,
         }
         .to_string(),

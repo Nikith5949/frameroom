@@ -121,7 +121,7 @@ pub fn for_save(a: &Args) -> Vec<Handle> {
     let mut locks = Vec::new();
     for name in lock_names(project) {
         let file = lock_path(&name);
-        let waiting = || crate::diag(format_args!("filmcraft-cli: waiting for another run saving {shown}"));
+        let waiting = || crate::diag(format_args!("frameroom-cli: waiting for another run saving {shown}"));
         match lock(&file, &locks, waiting) {
             Ok(Some(handle)) => {
                 locks.push(handle);
@@ -133,7 +133,7 @@ pub fn for_save(a: &Args) -> Vec<Handle> {
                 file.display()
             )),
             Err(LockError::Lock(e)) => {
-                crate::diag(format_args!("filmcraft-cli: warning: can't lock {} ({e}); another run saving it now could overwrite these edits", file.display()))
+                crate::diag(format_args!("frameroom-cli: warning: can't lock {} ({e}); another run saving it now could overwrite these edits", file.display()))
             }
         }
     }

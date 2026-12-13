@@ -5,7 +5,7 @@
 //! project as `<name>-YYYY-MM-DD_HH-MM-SS.fcproj`, keeping at most *Maximum Project Versions* files.
 //! Optionally the project file itself is saved too.
 //!
-//! **Recovery journal** (FilmCraft addition): while the project has unsaved changes, a snapshot is
+//! **Recovery journal** (Frameroom addition): while the project has unsaved changes, a snapshot is
 //! written to `<data dir>/Recovery/<session>/snapshot.fcproj` shortly after each change (debounced,
 //! and at least every *N* seconds while edits keep coming). Each running app holds an OS lock on
 //! `<session>/lock`; when the process dies (crash, `kill -9`, power cut) the lock is released, so on
@@ -101,8 +101,8 @@ pub struct PlaybackPrefs {
     /// a paused frame. Off by default.
     pub draft_decode: bool,
     /// "Hardware decoding": `auto` (default: the system's hardware decoder for streams it
-    /// supports, e.g. VideoToolbox H.264 / HEVC on macOS, falling back to FilmCraft's own decoder)
-    /// or `off` (always FilmCraft's own decoders). Media already open keeps its decoder until it
+    /// supports, e.g. VideoToolbox H.264 / HEVC on macOS, falling back to Frameroom's own decoder)
+    /// or `off` (always Frameroom's own decoders). Media already open keeps its decoder until it
     /// is reopened.
     pub hardware_decoding: String,
 }
@@ -198,7 +198,7 @@ pub struct Preferences {
     /// Settings ▸ AI Integrations: whether agents may connect without the suite's `AI-MCP` flag
     /// ([`Integrations::connect_agents`]; with the flag the ArtCraft Launcher's switch decides), the
     /// control port they connect on, the folders they open from and save to, and what
-    /// `filmcraft-cli mcp` does while the app is closed. Only the person changes them: `prefs.set`
+    /// `frameroom-cli mcp` does while the app is closed. Only the person changes them: `prefs.set`
     /// and `prefs.reset` refuse this section ([`crate::Session::set_agent_settings`] is the dialog's
     /// way in).
     pub integrations: Integrations,
@@ -236,14 +236,14 @@ impl Default for Preferences {
 
 /// Settings ▸ AI Integrations: the framework's agent settings, saved flat in the `integrations`
 /// section (`allowAgentControl`, `controlPort`, `readRoot`, `writeRoot`, `whenAppClosed`), and
-/// FilmCraft's own consent, `connectAgents`, as PhotoCraft saves them.
+/// Frameroom's own consent, `connectAgents`, as PhotoCraft saves them.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Integrations {
     #[serde(flatten)]
     pub agents: craft::control::agents::AgentSettings,
     /// Without the suite's `AI-MCP` flag, agents may connect: the desktop app serves its agent link
-    /// on loopback for plain `filmcraft-cli mcp`, and starts or stops it at once when this changes.
+    /// on loopback for plain `frameroom-cli mcp`, and starts or stops it at once when this changes.
     /// Off by default, also in a file saved before it existed (a saved Control Port alone doesn't
     /// turn it on); the `legacy` consent of `craft::control::agents::agents_allowed`. With the flag
     /// the ArtCraft Launcher's switch decides instead.
@@ -596,8 +596,8 @@ pub fn data_dir_override() -> Option<&'static Path> {
 /// The data directory. A selected private root ([`set_data_dir_override`]) wins; otherwise
 /// `FILMCRAFT_DATA_DIR` overrides; a portable install ([`PORTABLE_MARKER`] next to the executable)
 /// uses `<exe dir>/data`; otherwise the per-user directory:
-/// macOS `~/Library/Application Support/FilmCraft`, Windows `%APPDATA%\FilmCraft`,
-/// elsewhere `$XDG_DATA_HOME/filmcraft` or `~/.local/share/filmcraft`.
+/// macOS `~/Library/Application Support/Frameroom`, Windows `%APPDATA%\Frameroom`,
+/// elsewhere `$XDG_DATA_HOME/frameroom` or `~/.local/share/frameroom`.
 pub fn default_data_dir() -> Option<PathBuf> {
     if let Some(root) = data_dir_override() {
         return Some(root.to_path_buf());
@@ -610,12 +610,12 @@ pub fn default_data_dir() -> Option<PathBuf> {
         return Some(d);
     }
     if cfg!(target_os = "macos") {
-        return env("HOME").map(|h| h.join("Library/Application Support/FilmCraft"));
+        return env("HOME").map(|h| h.join("Library/Application Support/Frameroom"));
     }
     if cfg!(windows) {
-        return env("APPDATA").map(|h| h.join("FilmCraft"));
+        return env("APPDATA").map(|h| h.join("Frameroom"));
     }
-    env("XDG_DATA_HOME").map(|d| d.join("filmcraft")).or_else(|| env("HOME").map(|h| h.join(".local/share/filmcraft")))
+    env("XDG_DATA_HOME").map(|d| d.join("frameroom")).or_else(|| env("HOME").map(|h| h.join(".local/share/frameroom")))
 }
 
 fn log_io<T>(what: &str, r: io::Result<T>) {

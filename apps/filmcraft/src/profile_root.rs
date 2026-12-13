@@ -1,25 +1,25 @@
-//! FilmCraft-specific nightly profile isolation spec for `craft-nightly`.
+//! Frameroom-specific nightly profile isolation spec for `craft-nightly`.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
 
 use craft::nightly::AppProfileSpec;
 
-pub const APP_ID: &str = "filmcraft";
-pub const DISPLAY_NAME: &str = "FilmCraft";
-pub const STABLE_DIR_NAMES: &[&str] = &["filmcraft", "FilmCraft"];
+pub const APP_ID: &str = "frameroom";
+pub const DISPLAY_NAME: &str = "Frameroom";
+pub const STABLE_DIR_NAMES: &[&str] = &["frameroom", "Frameroom"];
 pub const FORBIDDEN_ENV_VARS: &[&str] = &["FILMCRAFT_DATA_DIR"];
 /// The portable marker `filmcraft_engine::autosave` looks for beside the executable.
 pub const PORTABLE_MARKERS: &[&str] = &["portable.txt"];
 /// Folders that must remain directories inside the profile root.
 pub const FOLDER_ONLY_ENTRIES: &[&str] = &["Recovery", "Logs", "Media Cache"];
 
-/// Builds the FilmCraft [`AppProfileSpec`] using the current process environment.
+/// Builds the Frameroom [`AppProfileSpec`] using the current process environment.
 pub fn app_profile_spec() -> AppProfileSpec {
     app_profile_spec_with_env(|key| std::env::var_os(key))
 }
 
-/// Builds the FilmCraft [`AppProfileSpec`] using an injected environment lookup.
+/// Builds the Frameroom [`AppProfileSpec`] using an injected environment lookup.
 pub fn app_profile_spec_with_env(env: impl Fn(&str) -> Option<OsString>) -> AppProfileSpec {
     AppProfileSpec {
         app_id: APP_ID,
@@ -52,11 +52,11 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
         let local =
             non_empty_abs_env(env, "LOCALAPPDATA").or_else(|| non_empty_abs_env(env, "USERPROFILE").map(|profile| profile.join("AppData").join("Local")));
         if let Some(local) = local {
-            roots.push(local.join("Programs").join("ArtCraft").join("FilmCraft"));
+            roots.push(local.join("Programs").join("ArtCraft").join("Frameroom"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs_env(env, key) {
-                roots.push(base.join("ArtCraft").join("FilmCraft"));
+                roots.push(base.join("ArtCraft").join("Frameroom"));
             }
         }
         roots
@@ -81,12 +81,12 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
 
     #[cfg(target_os = "macos")]
     {
-        let mut roots = vec![PathBuf::from("/Applications/FilmCraft.app")];
+        let mut roots = vec![PathBuf::from("/Applications/Frameroom.app")];
         if let Some(home) = non_empty_abs_env(env, "HOME") {
             let library = home.join("Library");
             roots.push(library.join("Preferences/ai.storyteller.filmcraft.plist"));
             roots.push(library.join("Saved Application State/ai.storyteller.filmcraft.savedState"));
-            roots.push(home.join("Applications/FilmCraft.app"));
+            roots.push(home.join("Applications/Frameroom.app"));
         }
         roots
     }
@@ -191,18 +191,18 @@ mod tests {
 
         #[cfg(target_os = "macos")]
         {
-            assert!(roots.contains(&PathBuf::from("/Applications/FilmCraft.app")));
-            assert!(roots.contains(&home.join("Applications/FilmCraft.app")));
+            assert!(roots.contains(&PathBuf::from("/Applications/Frameroom.app")));
+            assert!(roots.contains(&home.join("Applications/Frameroom.app")));
             assert!(roots.contains(&home.join("Library/Preferences/ai.storyteller.filmcraft.plist")));
             assert!(roots.contains(&home.join("Library/Saved Application State/ai.storyteller.filmcraft.savedState")));
         }
 
         #[cfg(target_os = "windows")]
         {
-            assert!(roots.contains(&fixture.root.join("local/Programs/ArtCraft/FilmCraft")));
-            assert!(roots.contains(&fixture.root.join("pf/ArtCraft/FilmCraft")));
-            assert!(roots.contains(&fixture.root.join("pf64/ArtCraft/FilmCraft")));
-            assert!(roots.contains(&fixture.root.join("pf86/ArtCraft/FilmCraft")));
+            assert!(roots.contains(&fixture.root.join("local/Programs/ArtCraft/Frameroom")));
+            assert!(roots.contains(&fixture.root.join("pf/ArtCraft/Frameroom")));
+            assert!(roots.contains(&fixture.root.join("pf64/ArtCraft/Frameroom")));
+            assert!(roots.contains(&fixture.root.join("pf86/ArtCraft/Frameroom")));
         }
     }
 

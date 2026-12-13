@@ -1,11 +1,15 @@
 [package]
 name = "filmcraft"
-description = "FilmCraft desktop app"
+description = "Frameroom desktop app"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-default-run = "filmcraft"
+default-run = "frameroom"
 build = "build.rs"
+
+[[bin]]
+name = "frameroom"
+path = "src/main.rs"
 
 [lints]
 workspace = true

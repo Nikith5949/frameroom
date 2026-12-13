@@ -1,4 +1,4 @@
-//! What the OS asks of the app from outside: files opened while FilmCraft runs (macOS: a Finder
+//! What the OS asks of the app from outside: files opened while Frameroom runs (macOS: a Finder
 //! double-click, Open With, a drop on the Dock icon) and the Dock's Quit.
 
 use std::path::{Path, PathBuf};

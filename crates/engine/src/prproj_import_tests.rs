@@ -1,5 +1,5 @@
 //! Premiere Pro projects through `file.import`: the user's path from the document on disk to a
-//! saved FilmCraft project that opens again, with the media the project names linked.
+//! saved Frameroom project that opens again, with the media the project names linked.
 
 use filmcraft_media::DemoScene;
 use filmcraft_project::ItemId;

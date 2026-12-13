@@ -360,7 +360,7 @@ fn mp4_matrix_10_and_primaries_7_keep_their_import_fallbacks() {
     use filmcraft_color::ColorAssumed;
     use filmcraft_isobmff::ColorInfo::Nclx;
 
-    // FilmCraft approximates constant-luminance matrix 10 with BT.2020 NCL and skips
+    // Frameroom approximates constant-luminance matrix 10 with BT.2020 NCL and skips
     // primaries 7. Switching straight to craft-color would change both choices.
     let probe = |matrix, vui| {
         let colr = Nclx { primaries: 7, transfer: 2, matrix, full_range: false };
