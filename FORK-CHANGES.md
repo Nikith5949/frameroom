@@ -20,3 +20,10 @@ project format id (`filmcraft.project`, `.fcproj` files), interchange metadata k
 Still says FilmCraft: one message that comes from the shared `craft-libs` library ("saved by a newer
 version of FilmCraft"), shown only when opening a project saved by a newer version. It changes when
 that library is forked too.
+
+## Jarvis look
+
+- `crates/ui-egui/src/jarvis_theme.json`: the Jarvis palette (near-black ink surfaces, cool blue
+  accent, the same token names as the suite's Studio theme). Frameroom draws the Studio slot, its
+  default Darkest look, with it (`appearance::jarvis_theme`, applied in `framework.rs`); the other
+  looks are unchanged.

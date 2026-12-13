@@ -39,7 +39,7 @@ use crate::FilmcraftApp;
 /// Frameroom's id in a theme's per-app pins (`apps.filmcraft`).
 pub const APP_ID: &str = "filmcraft";
 
-/// The suite theme Frameroom's Darkest look pins: Frameroom Dark.
+/// The suite theme Frameroom's Darkest look pins: drawn with the Jarvis palette ([`jarvis_theme`]).
 const STUDIO: &str = "craft.studio";
 /// The suite theme Frameroom's Dark (Medium) and Light looks pin.
 const PRO: &str = "craft.pro";
@@ -65,6 +65,17 @@ static CRAFT_FACES: LazyLock<Vec<EmbeddedFace>> = LazyLock::new(|| {
         .map(|f| EmbeddedFace { family: f.family, style: f.style, scripts: f.scripts, index: 0, bytes: f.bytes, role: None })
         .collect()
 });
+
+/// Jarvis's darker look, which Frameroom draws in place of the suite's Studio theme (its default Darkest look):
+/// the same token names as Studio with the Jarvis palette (near-black ink, cool blue accent). `None` if the embedded
+/// file does not parse, which `the_jarvis_theme_parses` fails CI on.
+static JARVIS: LazyLock<Option<Arc<craft::theme::ThemeDef>>> =
+    LazyLock::new(|| craft::theme::format::parse(include_bytes!("jarvis_theme.json")).ok().map(|file| Arc::new(file.theme)));
+
+/// The Jarvis definition to draw theme `id` with: `Some` for the suite's Studio theme, which the Jarvis look replaces.
+pub fn jarvis_theme(id: &ThemeId) -> Option<Arc<craft::theme::ThemeDef>> {
+    if id.as_str() == STUDIO { JARVIS.clone() } else { None }
+}
 
 /// A theme id of the crate's own constants; an id that does not parse is the suite default.
 fn theme_id(id: &str) -> ThemeId {
@@ -657,6 +668,13 @@ mod tests {
         FontSource { craft: &[], system: None }.fonts(&I18nScripts, "en").install(&ctx);
         let undrawn = undrawn(&ctx, HINDI);
         assert!(undrawn.is_empty(), "undrawn: {undrawn:?}");
+    }
+
+    #[test]
+    fn the_jarvis_theme_parses() {
+        let def = jarvis_theme(&theme_id(STUDIO)).expect("jarvis_theme.json parses");
+        assert_eq!(def.name, "Jarvis");
+        assert!(jarvis_theme(&theme_id(PRO)).is_none(), "only Studio is drawn with the Jarvis palette");
     }
 
     #[test]
