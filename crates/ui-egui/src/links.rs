@@ -1,7 +1,7 @@
 //! Community and project links (Help menu, About dialog, header Discord button, Home screen).
 //!
-//! Frameroom is part of the ArtCraft family: the community lives on the ArtCraft Discord, every
-//! app has a page on the ArtCraft website and a public GitHub repository.
+//! Frameroom is Jarvis's video editor, a fork of ArtCraft's FilmCraft: its links go to its own repository
+//! and to Jarvis, with one credit link to ArtCraft, the project it comes from.
 
 use std::sync::Arc;
 
@@ -17,24 +17,24 @@ use craft::ui::text::SelectableText;
 /// The app's short name, used in the website and repository URLs.
 pub const APP: &str = "filmcraft";
 
-/// The ArtCraft community Discord.
-pub const DISCORD: &str = "https://discord.gg/artcraft";
-/// The ArtCraft website.
+/// Jarvis, the desktop assistant Frameroom belongs to.
+pub const JARVIS: &str = "https://github.com/Nikith5949/jarvis-desktop-app";
+/// ArtCraft, the project Frameroom is forked from (credit).
 pub const WEBSITE: &str = "https://getartcraft.com";
-/// Frameroom's page on the ArtCraft website.
-pub const APP_PAGE: &str = "https://getartcraft.com/apps/filmcraft";
+/// Frameroom's releases.
+pub const APP_PAGE: &str = "https://github.com/Nikith5949/frameroom/releases";
 /// Frameroom's source repository.
-pub const GITHUB: &str = "https://github.com/storytold/filmcraft";
+pub const GITHUB: &str = "https://github.com/Nikith5949/frameroom";
 /// New issue on Frameroom's repository.
-pub const ISSUES: &str = "https://github.com/storytold/filmcraft/issues";
+pub const ISSUES: &str = "https://github.com/Nikith5949/frameroom/issues";
 /// The Lined Script guide, which the Lined Script's help opens.
-pub const LINED_SCRIPT_HELP: &str = "https://github.com/storytold/filmcraft/blob/main/docs/lined-script.md";
+pub const LINED_SCRIPT_HELP: &str = "https://github.com/Nikith5949/frameroom/blob/main/docs/lined-script.md";
 
 /// (command id, label, url) for every link, in menu order.
 pub const ALL: [(&str, &str, &str); 5] = [
-    ("help.discord", "Join the ArtCraft Discord…", DISCORD),
-    ("help.website", "ArtCraft Website", WEBSITE),
-    ("help.appPage", "Frameroom on getartcraft.com", APP_PAGE),
+    ("help.discord", "Jarvis on GitHub", JARVIS),
+    ("help.website", "Credits: ArtCraft", WEBSITE),
+    ("help.appPage", "Frameroom Releases", APP_PAGE),
     ("help.github", "Frameroom on GitHub", GITHUB),
     ("help.reportIssue", "Report an Issue…", ISSUES),
 ];
@@ -164,11 +164,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn urls_follow_the_artcraft_scheme() {
-        assert_eq!(APP_PAGE, format!("{WEBSITE}/apps/{APP}"));
-        assert_eq!(GITHUB, format!("https://github.com/storytold/{APP}"));
+    fn urls_point_at_the_fork() {
+        assert_eq!(APP_PAGE, format!("{GITHUB}/releases"));
+        assert_eq!(GITHUB, "https://github.com/Nikith5949/frameroom");
         assert!(ALL.iter().all(|(id, _, u)| id.starts_with("help.") && u.starts_with("https://")));
-        assert_eq!(url_for("help.discord"), Some(DISCORD));
+        assert_eq!(url_for("help.discord"), Some(JARVIS));
         assert_eq!(url_for("help.nope"), None);
     }
 

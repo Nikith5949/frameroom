@@ -6,13 +6,16 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
-/// Frameroom as craft-update knows it, with its 128 px icon and accent colour: the update
+/// Frameroom as craft-update knows it (Jarvis's fork, updated from `Nikith5949/frameroom`), with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png")),
     accent: Some([0x8b, 0x5c, 0xf6]),
-    ..craft::update::suite::FILMCRAFT
+    developer: "Jarvis",
+    bundle_id_override: Some("ai.jarvis.frameroom"),
+    // Updates come only from the fork's own releases, never from upstream FilmCraft.
+    ..craft::update::app::App::new("frameroom", "Frameroom", "Video editing, color and sound", "Nikith5949/frameroom")
 };
 
 /// Raises the deliberate fault of `ui.debug.injectPanic` (`panic_next_frame`), which checks that the UI pass's

@@ -34,8 +34,8 @@ fn community_links_everywhere() {
         let row = rows.iter().find(|row| row["id"] == id).unwrap_or_else(|| panic!("Help menu lists {id}"));
         assert_eq!(row["tooltip"], json!(url), "{id}'s row says its own address");
     }
-    // Header: the Discord button is always there.
-    assert_eq!(d.ids("header.discord"), vec!["header.discord".to_string()]);
+    // Header: no community button; the links live in Help, About and Home.
+    assert!(d.ids("header.discord").is_empty());
     d.snapshot("header");
     // About dialog (the framework's): the Discord button, then website, app page, GitHub, issues,
     // read from its access tree by their visible labels.
@@ -44,9 +44,9 @@ fn community_links_everywhere() {
     {
         use egui_kittest::kittest::Queryable as _;
         for (label, url) in [
-            ("Join the ArtCraft Discord", links::DISCORD),
-            ("getartcraft.com", links::WEBSITE),
-            ("Frameroom on getartcraft.com", links::APP_PAGE),
+            ("Jarvis on GitHub", links::JARVIS),
+            ("Credits: ArtCraft", links::WEBSITE),
+            ("Frameroom Releases", links::APP_PAGE),
             ("Source code on GitHub", links::GITHUB),
             ("Report an issue", links::ISSUES),
         ] {

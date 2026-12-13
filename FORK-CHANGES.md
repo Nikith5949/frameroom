@@ -27,3 +27,12 @@ that library is forked too.
   accent, the same token names as the suite's Studio theme). Frameroom draws the Studio slot, its
   default Darkest look, with it (`appearance::jarvis_theme`, applied in `framework.rs`); the other
   looks are unchanged.
+
+## Own links and updates
+
+- Help, About and Home link to `github.com/Nikith5949/frameroom` (source, releases, issues) and to
+  Jarvis, with one "Credits: ArtCraft" link to the upstream project.
+- The header's Discord button and the Home screen's ArtCraft wordmark are removed.
+- The updater (`UPDATE_APP` in `crates/ui-egui/src/lib.rs`) checks only `Nikith5949/frameroom`
+  releases, as "Frameroom" by Jarvis (`ai.jarvis.frameroom`), so it can never replace the app with
+  upstream FilmCraft.
