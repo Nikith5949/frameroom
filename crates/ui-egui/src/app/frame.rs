@@ -264,7 +264,9 @@ impl FilmcraftApp {
             state::Tool::Hand => tl!("Drag to scroll the timeline."),
             state::Tool::Zoom if mac => tl!("Click to zoom in; Opt-click to zoom out."),
             state::Tool::Zoom => tl!("Click to zoom in; Alt-click to zoom out."),
-            _ => "",
+            state::Tool::Pen => tl!("Click in the Program monitor to draw a shape; on a clip, click its line to add a keyframe."),
+            state::Tool::Rectangle | state::Tool::Ellipse => tl!("Drag in the Program monitor to draw a shape."),
+            state::Tool::Type | state::Tool::VerticalType => tl!("Click in the Program monitor to add text."),
         }
         .to_string()
     }

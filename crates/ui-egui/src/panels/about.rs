@@ -87,11 +87,10 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) -> bool {
     open && out.closed.is_none()
 }
 
-/// The ArtCraft wordmark, black on a light interface and white on a dark one: the one source of
-/// it, for the About dialog and the Import screen.
+/// Frameroom's app icon (`assets/app-icon/`), the same on light and dark interfaces: the mark of
+/// the About dialog.
 pub(crate) fn wordmark() -> AboutImage {
-    AboutImage::svg("ArtCraft", include_bytes!("../../../../docs/brand/artcraft-logo.svg"))
-        .dark(include_bytes!("../../../../docs/brand/artcraft-logo-white.svg"))
+    AboutImage::svg("Frameroom", include_bytes!("../../../../assets/app-icon/filmcraft.svg"))
 }
 
 /// The name, version and links the dialog shows: the ArtCraft Discord first and accented, then
