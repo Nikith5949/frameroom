@@ -374,15 +374,31 @@ fn with_installed_faces(fonts: UiFonts<'_>) -> UiFonts<'_> {
     fonts
 }
 
+/// `data` hinted for a sharp screen at 100% scaling: the stems of its letters are fitted to whole pixels. egui's default
+/// keeps them where the outline has them, so at 1x a stem spreads over two grey columns. Spacing comes from the font's
+/// own advances either way, so the layout does not change.
+fn crisp(mut data: egui::FontData) -> egui::FontData {
+    data.tweak.hinting_target = crisp_hinting();
+    data
+}
+
+fn crisp_hinting() -> egui::epaint::text::HintingTarget {
+    egui::epaint::text::HintingTarget::Smooth(egui::epaint::text::SmoothHinting {
+        light: false,
+        symmetric_rendering: false,
+        preserve_linear_metrics: false,
+    })
+}
+
 /// The interface fonts over the craft faces `craft` ([`FontSource::fonts`]).
 pub(crate) fn fonts_with<'a>(scripts: &'a I18nScripts, ui_language: &str, craft: &[EmbeddedFace]) -> UiFonts<'a> {
     use filmcraft_text::fonts::{INTER_MEDIUM, INTER_REGULAR, INTER_SEMIBOLD, JETBRAINS_MONO_REGULAR};
     let languages: Vec<&str> = crate::i18n::LANGUAGES.iter().map(|(code, _)| *code).collect();
     UiFonts::new(scripts)
-        .app_face(INTER, egui::FontData::from_static(INTER_REGULAR), &[FontRef::proportional()])
-        .app_face(INTER_MEDIUM_FACE, egui::FontData::from_static(INTER_MEDIUM), &[FontRef::named(MEDIUM)])
-        .app_face(INTER_SEMIBOLD_FACE, egui::FontData::from_static(INTER_SEMIBOLD), &[FontRef::named(SEMIBOLD)])
-        .app_face(JBMONO, egui::FontData::from_static(JETBRAINS_MONO_REGULAR), &[FontRef::monospace()])
+        .app_face(INTER, crisp(egui::FontData::from_static(INTER_REGULAR)), &[FontRef::proportional()])
+        .app_face(INTER_MEDIUM_FACE, crisp(egui::FontData::from_static(INTER_MEDIUM)), &[FontRef::named(MEDIUM)])
+        .app_face(INTER_SEMIBOLD_FACE, crisp(egui::FontData::from_static(INTER_SEMIBOLD)), &[FontRef::named(SEMIBOLD)])
+        .app_face(JBMONO, crisp(egui::FontData::from_static(JETBRAINS_MONO_REGULAR)), &[FontRef::monospace()])
         .family(Family::named(MEDIUM).weight(500))
         .family(Family::named(SEMIBOLD).weight(600))
         .craft_faces(craft)

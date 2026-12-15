@@ -64,8 +64,11 @@ fn install_runtime(ctx: &Context, spec: InstallSpec) {
     dialog_look(ctx);
 }
 
-/// Production's dialogs have no close x in their title: Escape and Cancel close them.
+/// The app's look the theme has no token for: sharp small text, and dialogs with no close x in their title (Escape and
+/// Cancel close them).
 fn dialog_look(ctx: &Context) {
+    // Letters start on whole pixels: at fractions of a pixel (egui's default) small text looks soft.
+    ctx.all_styles_mut(|style| style.visuals.text_options.subpixel_binning = false);
     craft::ui::dialog::set_close_button(ctx, false);
 }
 

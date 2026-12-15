@@ -43,3 +43,9 @@ that library is forked too.
   default build, as in upstream's official builds.
 - Pen, Rectangle, Ellipse and the Type tools say how to use them in the status bar.
 - New app icon (`assets/app-icon/`, see `LICENSE.txt` there), also in the About dialog.
+
+## Sharper text and icons
+
+- Letters are hinted to whole pixels and start on whole pixels, so small text is not soft at 100% scaling (`crisp` in `crates/ui-egui/src/appearance.rs`).
+- Icon lines have their full weight (`stroke.icon` in `sizes.json`).
+- Dim labels are brighter in the dark theme.

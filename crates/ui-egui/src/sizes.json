@@ -1,5 +1,6 @@
 {
   "all": {
+    "stroke.icon": 0.0833,
     "size.dialog.button": 24,
     "size.dialog.list": 544,
     "size.dialog.message": 464,
