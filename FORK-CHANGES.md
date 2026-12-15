@@ -36,3 +36,10 @@ that library is forked too.
 - The updater (`UPDATE_APP` in `crates/ui-egui/src/lib.rs`) checks only `Nikith5949/frameroom`
   releases, as "Frameroom" by Jarvis (`ai.jarvis.frameroom`), so it can never replace the app with
   upstream FilmCraft.
+
+## Voices, hints and icon
+
+- Text to Speech's natural voices (`neural-voices`, Kokoro-82M, downloaded on first use) are in the
+  default build, as in upstream's official builds.
+- Pen, Rectangle, Ellipse and the Type tools say how to use them in the status bar.
+- New app icon (`assets/app-icon/`, see `LICENSE.txt` there), also in the About dialog.
